@@ -4,6 +4,15 @@
 
 Interactive longform-to-shortform video creator powered by [Claude Code](https://docs.anthropic.com/en/docs/claude-code). Extracts viral-ready vertical clips from long videos using Claude as the intelligent orchestrator with Remotion-rendered premium animated captions.
 
+> **About this fork.** This is a macOS-friendly fork of [AgriciDaniel/claude-shorts](https://github.com/AgriciDaniel/claude-shorts) (MIT). All credit for the pipeline goes to the original author. This fork only fixes things that broke on a Mac with Apple silicon:
+>
+> - **Pinned Python dependencies** (`requirements.txt`): mediapipe 0.10.30+ removed the `mp.solutions` API that content detection and reframing use, and mediapipe 0.10.x needs numpy < 2, so OpenCV is capped too. `setup.sh` now installs from `requirements.txt` instead of unpinned names.
+> - **`export.sh` and `validate.sh` work on macOS**: BSD `paste` needs `-` to read stdin, so the JSON summary and post-export validation failed there.
+> - **No Homebrew needed**: set `SHORTS_FFMPEG_DIR` to a folder holding static `ffmpeg` and `ffprobe` builds and every script picks them up.
+> - **Install hints per OS** (brew on macOS, apt on Linux) instead of apt everywhere.
+>
+> Tested 2 Dec 2026 on macOS (Apple silicon, Python 3.9, CPU-only PyTorch): transcription of a 7.5-minute video, segment snapping, reframing, Remotion render, export and validation all passed.
+
 ## How It Works
 
 Claude Code guides you through a 10-step interactive pipeline:
@@ -35,7 +44,7 @@ Claude Code guides you through a 10-step interactive pipeline:
 ## Prerequisites
 
 - **FFmpeg** (system package)
-- **Python 3.10+**
+- **Python 3.9+** (3.9 tested on macOS in this fork)
 - **Node.js 18+**
 - **Claude Code** (CLI)
 - **NVIDIA GPU** recommended (for CUDA transcription + NVENC encoding)
@@ -44,7 +53,7 @@ Claude Code guides you through a 10-step interactive pipeline:
 
 ```bash
 # Clone the repository
-git clone https://github.com/AgriciDaniel/claude-shorts.git
+git clone https://github.com/Mandrilsquad1441/claude-shorts.git
 cd claude-shorts
 
 # Install Python + Node.js dependencies
@@ -54,13 +63,25 @@ bash setup.sh
 bash install.sh
 ```
 
+### macOS (Apple silicon)
+
+```bash
+git clone https://github.com/Mandrilsquad1441/claude-shorts.git
+cd claude-shorts
+brew install ffmpeg jq        # or: export SHORTS_FFMPEG_DIR=/path/to/folder/with/ffmpeg-and-ffprobe
+bash setup.sh                 # CPU PyTorch; transcription of a 7–8 min video takes about 7–8 min on an M-series Mac
+bash install.sh
+```
+
+On first render Remotion downloads its own headless Chrome (about 90 MB).
+
 ### Windows
 
 claude-shorts requires Unix tools (FFmpeg, bash). On Windows, use [WSL 2](https://learn.microsoft.com/en-us/windows/wsl/install):
 
 ```bash
 # Inside WSL
-git clone https://github.com/AgriciDaniel/claude-shorts.git
+git clone https://github.com/Mandrilsquad1441/claude-shorts.git
 cd claude-shorts
 bash setup.sh
 bash install.sh

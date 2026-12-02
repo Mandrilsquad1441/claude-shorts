@@ -23,3 +23,12 @@
 - Face tracking for talking-head content
 - Platform-optimized export for YouTube Shorts, TikTok, and Instagram Reels
 - NVENC GPU encoding with automatic CPU fallback
+
+## [1.1.1-mac] - 2026-12-02 (fork)
+
+### Fixed
+- Pin mediapipe (<0.10.30), numpy (<2) and opencv-python (<4.11); `setup.sh` installs from `requirements.txt`
+- `export.sh` / `validate.sh`: BSD `paste` compatibility on macOS
+- Optional `SHORTS_FFMPEG_DIR` for static ffmpeg/ffprobe builds without Homebrew
+- OS-specific install hints
+
